@@ -46,7 +46,7 @@ function getWorker(): Worker | null {
         }
       };
       worker.onerror = () => {
-        // Worker 自体が壊れた場合は全リクエストを失敗させ、次回から同期実行にする
+        // Worker 自体が壊れた場合は全リクエストを失敗させ、次回取得時に Worker が未生成なら再構築を試みる
         for (const entry of pending.values()) {
           entry.reject(new ImageOperationError('画像処理ワーカーでエラーが発生しました。'));
         }
